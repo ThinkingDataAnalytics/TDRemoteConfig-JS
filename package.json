@@ -1,0 +1,34 @@
+{
+  "name": "thinkingdata-remote-config",
+  "version": "1.3.4",
+  "private": true,
+  "description": "ThinkingData Remote Config SDK build project",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@babel/core": "^7.9.0",
+    "@babel/preset-env": "^7.9.0",
+    "eslint": "^6.8.0",
+    "regenerator-runtime": "^0.14.1",
+    "rollup": "^1.32.1",
+    "rollup-plugin-babel": "^4.4.0",
+    "rollup-plugin-replace": "^2.2.0",
+    "rollup-plugin-terser": "^5.3.1",
+    "typescript": "5.9.3",
+    "uglify-js": "^3.10.1"
+  },
+  "scripts": {
+    "build": "./build.sh build",
+    "build-all": "./build.sh",
+    "build:npm": "node scripts/prepare-npm.cjs",
+    "prepack": "node -e \"throw new Error('Use npm run pack:npm -- web, mp-mg or cocoscreator')\"",
+    "test": "node --test tests/*.test.cjs",
+    "lint": "eslint ./src",
+    "release": "./build.sh release",
+    "release-uniapp": "./build.sh release-uniapp",
+    "pack:npm": "node scripts/prepare-npm.cjs --pack"
+  },
+  "creator": {
+    "version": "3.2.0"
+  },
+  "uuid": "963a9855-dc93-4a0a-8e49-a65f4d0bc0f8"
+}

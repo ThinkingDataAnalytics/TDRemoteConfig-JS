@@ -1,0 +1,17 @@
+{
+  "name": "thinkingdata-rcc-mini",
+  "license": "Apache-2.0",
+  "description": "ThinkingData Remote Config for mini programs and mini games",
+  "miniprogram": "miniprogram_dist",
+  "exports": {
+    "./mp/wechat": "./mp/wechat.js",
+    "./mp/douyin": "./mp/douyin.js",
+    "./mp/alipay": "./mp/alipay.js",
+    "./mp/kuaishou": "./mp/kuaishou.js",
+    "./mg/wechat": "./mg/wechat.js",
+    "./mg/douyin": "./mg/douyin.js",
+    "./mg/alipay": "./mg/alipay.js",
+    "./mg/kuaishou": "./mg/kuaishou.js",
+    "./package.json": "./package.json"
+  }
+}

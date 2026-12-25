@@ -1,0 +1,7 @@
+{
+  "name": "thinkingdata-rcc-cocos",
+  "license": "Apache-2.0",
+  "description": "ThinkingData Remote Config for Cocos Creator",
+  "main": "./index.js",
+  "types": "./index.d.ts"
+}

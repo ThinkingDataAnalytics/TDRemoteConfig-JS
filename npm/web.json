@@ -1,0 +1,34 @@
+{
+  "name": "thinkingdata-rcc",
+  "license": "Apache-2.0",
+  "description": "ThinkingData Remote Config for Web",
+  "dependencies": {
+    "thinkingdata-browser": "2.7.2"
+  },
+  "main": "./web/index.cjs.js",
+  "module": "./web/index.esm.mjs",
+  "types": "./assets/tdremoteconfig.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./web/index.d.mts",
+        "default": "./web/index.esm.mjs"
+      },
+      "types": "./web/index.d.ts",
+      "require": "./web/index.cjs.js",
+      "default": "./web/index.cjs.js"
+    },
+    "./web": {
+      "import": {
+        "types": "./web/index.d.mts",
+        "default": "./web/index.esm.mjs"
+      },
+      "types": "./web/index.d.ts",
+      "require": "./web/index.cjs.js",
+      "default": "./web/index.cjs.js"
+    },
+    "./web/index.umd.js": "./web/index.umd.js",
+    "./web/index.amd.js": "./web/index.amd.js",
+    "./package.json": "./package.json"
+  }
+}
