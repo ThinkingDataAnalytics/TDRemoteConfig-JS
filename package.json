@@ -1,6 +1,6 @@
 {
   "name": "thinkingdata-remote-config",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "private": true,
   "description": "ThinkingData Remote Config SDK build project",
   "license": "Apache-2.0",

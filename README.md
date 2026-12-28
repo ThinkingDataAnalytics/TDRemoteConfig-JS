@@ -12,7 +12,7 @@ Remote Config 提供远程配置拉取、缓存、默认值和配置读取。按
 
 ## 本地安装
 
-在 SDK 仓库中安装开发依赖后，执行 `npm run pack:npm -- web` 等命令生成目标包。将生成的 tgz 复制到业务项目中，再执行 `npm install ./thinkingdata-rcc-1.3.4.tgz`，文件名按实际包名和版本替换。
+在 SDK 仓库中安装开发依赖后，执行 `npm run pack:npm -- web` 等命令生成目标包。将生成的 tgz 复制到业务项目中，再执行 `npm install ./thinkingdata-rcc-1.3.5.tgz`，文件名按实际包名和版本替换。
 
 ## 选择入口
 
@@ -27,7 +27,7 @@ Remote Config 提供远程配置拉取、缓存、默认值和配置读取。按
 
 ### Web
 
-通过 npm 安装 `thinkingdata-rcc` 时会自动安装指定版本的 `thinkingdata-browser@2.7.2`。小程序、小游戏和 Cocos Creator 包不依赖 `thinkingdata-browser`。
+通过 npm 安装 `thinkingdata-rcc` 时会自动安装指定版本的 `thinkingdata-browser@2.7.3`。小程序、小游戏和 Cocos Creator 包不依赖 `thinkingdata-browser`。
 
 包名和 `thinkingdata-rcc/web` 都指向浏览器 SDK。同一页面通过 ESM 和 CommonJS 加载同一版本时，两种入口共享初始化状态和配置，无需重复初始化。以下四种格式都已压缩。使用服务端渲染时，在浏览器端加载。
 
@@ -37,6 +37,8 @@ Remote Config 提供远程配置拉取、缓存、默认值和配置读取。按
 | CommonJS | `web/index.cjs.js` | `require('thinkingdata-rcc')` |
 | UMD | `web/index.umd.js` | 通过 script 标签加载，使用 `window.TDRemoteConfig` |
 | AMD | `web/index.amd.js` | 通过 RequireJS 等 AMD 加载器引入 |
+
+从 v1.3.5 起，通过 jsDelivr 或 UNPKG 加载 `thinkingdata-rcc` 时，省略文件路径会默认加载 `web/index.umd.js`。请先加载并初始化采集 SDK，再加载 RCC，使用 `window.TDRemoteConfig`。
 
 使用静态 `import` 时，先导入采集 SDK，再导入 RCC。初始化时也按此顺序调用。以下示例使用业务自行管理的默认模板。
 

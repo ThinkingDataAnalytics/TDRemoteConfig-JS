@@ -14,7 +14,7 @@ const { version } = require('../package.json');
 const hasNative = existsSync(resolve(__dirname, '../src/native/cc'));
 
 const name = 'thinkingdata-rcc';
-const browserVersion = '2.7.2';
+const browserVersion = '2.7.3';
 const mini = name + '-mini';
 const cocos = name + '-cocos';
 const hosts = { wechat: 'wx', douyin: 'tt', alipay: 'my', kuaishou: 'ks' };
@@ -100,9 +100,17 @@ test('Web root and /web share one SDK across CommonJS and ESM', async t => {
     assert.equal(root, (await import(pathToFileURL(join(installed, 'web/index.esm.mjs')))).default);
     assert.equal(root, window.tdremoteconfig2024);
     assert.equal(root.getSDKVersion(), version);
+});
 
+test('jsDelivr and UNPKG default to the Web UMD entry and expose TDRemoteConfig', () => {
+    const { main, jsdelivr, unpkg } = load(name + '/package.json');
+    assert.equal(main, './web/index.cjs.js');
+    assert.equal(jsdelivr, './web/index.umd.js');
+    assert.equal(unpkg, jsdelivr);
+    const path = resolve(installed, jsdelivr);
+    assert.equal(path, load.resolve(name + '/web/index.umd.js'));
     const context = { window: {} };
-    runInNewContext(readFileSync(load.resolve(name + '/web/index.umd.js'), 'utf8'), context);
+    runInNewContext(readFileSync(path, 'utf8'), context);
     assert.equal(context.TDRemoteConfig, context.window.tdremoteconfig2024);
     assert.equal(context.TDRemoteConfig.getSDKVersion(), version);
 });

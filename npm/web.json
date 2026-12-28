@@ -3,10 +3,12 @@
   "license": "Apache-2.0",
   "description": "ThinkingData Remote Config for Web",
   "dependencies": {
-    "thinkingdata-browser": "2.7.2"
+    "thinkingdata-browser": "2.7.3"
   },
   "main": "./web/index.cjs.js",
   "module": "./web/index.esm.mjs",
+  "jsdelivr": "./web/index.umd.js",
+  "unpkg": "./web/index.umd.js",
   "types": "./assets/tdremoteconfig.d.ts",
   "exports": {
     ".": {
